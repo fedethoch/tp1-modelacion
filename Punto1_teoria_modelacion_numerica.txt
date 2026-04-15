@@ -1,0 +1,172 @@
+PUNTO 1 - MARCO TEORICO
+MODELACION NUMERICA APLICADA A GEOMETRIA, CAMBIO DE COORDENADAS E INTEGRACION
+
+Nota previa:
+Este texto fue redactado a partir de los materiales disponibles en el repositorio
+(Tabla1.csv, Puente1_Original.png y Puente1_Rotada.png). Por la estructura de los
+archivos, se interpreta que este punto trabaja con una curva obtenida sobre una
+imagen, su reorientacion mediante rotacion y el calculo geometrico asociado a esa
+curva usando herramientas de Modelacion Numerica.
+
+1. Rol de la Modelacion Numerica en este punto
+
+La Modelacion Numerica busca representar un problema real mediante variables,
+ecuaciones y algoritmos que permitan obtener resultados aproximados pero utiles.
+En ingenieria, muchos problemas no se resuelven de manera exacta porque:
+
+- la geometria real es irregular,
+- los datos disponibles son discretos y no continuos,
+- las mediciones provienen de imagenes o tablas,
+- y los calculos exactos pueden ser impracticables.
+
+En este punto, la idea central es convertir una geometria observada en una imagen
+en un problema matematico tratable. Para eso se pasa de una representacion visual
+a una representacion numerica mediante puntos, coordenadas, curvas aproximadas y
+metodos de integracion.
+
+2. Digitalizacion y discretizacion del problema
+
+Una imagen digital puede interpretarse como un plano cartesiano discreto. Cada
+pixel tiene una posicion, por lo que una curva trazada sobre la imagen puede
+muestrearse como una secuencia de puntos (x_i, y_i). Este proceso se conoce como
+discretizacion geometrica.
+
+La discretizacion es uno de los conceptos mas importantes de la materia porque:
+
+- reemplaza un objeto continuo por una cantidad finita de datos,
+- permite aplicar algoritmos computacionales,
+- y hace posible aproximar magnitudes como distancias, pendientes, areas o volumenes.
+
+Cuando se obtiene una tabla de puntos a partir de una imagen, ya no se trabaja con
+la curva exacta sino con una aproximacion discreta de ella. La calidad del resultado
+final dependera en parte de la cantidad y distribucion de esos puntos.
+
+3. Cambio de sistema de referencia y rotacion de coordenadas
+
+En muchos problemas de ingenieria, la geometria original no esta alineada con los
+ejes cartesianos. Si una curva aparece inclinada en la imagen, trabajar directamente
+en ese sistema puede complicar el analisis, la interpretacion y la integracion.
+
+Por eso suele realizarse una rotacion del sistema de coordenadas o de la imagen.
+La finalidad es llevar el problema a un sistema mas conveniente, por ejemplo:
+
+- que la base quede horizontal,
+- que la altura quede vertical,
+- que el dominio se exprese como y = f(x),
+- o que el intervalo de integracion sea mas claro.
+
+Matematicamente, una rotacion plana de angulo theta puede escribirse como:
+
+x' = x cos(theta) - y sin(theta)
+y' = x sin(theta) + y cos(theta)
+
+Este cambio no altera la forma esencial del objeto, pero si cambia la forma en que
+se describen sus coordenadas. En terminos de Modelacion Numerica, elegir un sistema
+de referencia adecuado reduce errores de interpretacion y simplifica el algoritmo.
+
+4. Curva interpolante y representacion funcional
+
+Una vez obtenidos los puntos discretos, el siguiente paso teorico es construir una
+curva que represente el comportamiento de la frontera estudiada. En ese contexto
+aparece la interpolacion.
+
+Interpolar significa construir una funcion que pase por los datos conocidos o, al
+menos, los represente con buena fidelidad. En materias de Modelacion Numerica suelen
+aparecer distintos enfoques:
+
+- interpolacion lineal por tramos,
+- interpolacion polinomica,
+- splines cubicos,
+- ajustes por minimos cuadrados, si no se exige pasar exactamente por todos los puntos.
+
+Si el objetivo es integrar una curva obtenida de una figura, la interpolacion lineal
+por tramos suele ser suficiente cuando los puntos son numerosos y la forma no presenta
+oscilaciones bruscas. Si se requiere mayor suavidad, pueden usarse splines, que
+permiten una curva continua con derivadas suaves.
+
+5. Integracion numerica como herramienta para calcular areas
+
+Uno de los usos mas clasicos de la Modelacion Numerica es el calculo de areas bajo
+curvas o entre curvas cuando no se dispone de una formula exacta. Si la frontera se
+describe mediante puntos discretos, la integral debe aproximarse numericamente.
+
+Si una curva se expresa como y = f(x) sobre un intervalo [a, b], el area asociada se
+modela como:
+
+Area = integral desde a hasta b de f(x) dx
+
+Como f(x) solo se conoce en ciertos puntos, se reemplaza la integral exacta por una
+suma de contribuciones elementales. Entre los metodos mas usados estan:
+
+- regla del rectangulo,
+- regla del punto medio,
+- regla del trapecio,
+- regla de Simpson.
+
+La regla del trapecio es especialmente natural cuando se trabaja con datos tabulados,
+porque aproxima el area entre dos puntos consecutivos mediante un trapecio:
+
+Integral aproximada = suma de [(x_{i+1} - x_i) * (y_i + y_{i+1}) / 2]
+
+Este metodo es robusto, simple de implementar y muy adecuado para curvas extraidas de
+imagenes o levantamientos experimentales.
+
+6. Interpretacion geometrica del metodo del trapecio
+
+Desde la perspectiva de la ingenieria, el metodo del trapecio reemplaza una frontera
+curva por segmentos rectos y luego calcula el area de la figura compuesta resultante.
+Esa idea es coherente con la esencia de la Modelacion Numerica: sustituir un problema
+continuo complejo por otro discreto mas manejable, manteniendo controlado el error.
+
+Si la curva es suave y los puntos son suficientemente cercanos, la aproximacion es
+generalmente buena. Si los puntos estan muy separados o la geometria cambia rapido,
+el error puede crecer y conviene refinar la discretizacion.
+
+7. Error numerico y control de calidad del resultado
+
+En esta materia no solo interesa calcular, sino tambien entender la calidad del
+resultado. Todo metodo numerico introduce error, y en este punto pueden aparecer:
+
+- error de digitalizacion de la imagen,
+- error de lectura de puntos,
+- error por rotacion o cambio de referencia,
+- error de interpolacion,
+- error de integracion numerica.
+
+Por eso es importante revisar:
+
+- si los puntos conservan el orden correcto,
+- si el eje elegido representa bien la geometria,
+- si no hay saltos artificiales en la curva,
+- si la integral se realiza sobre el dominio adecuado,
+- y si el resultado final tiene sentido fisico o geometrico.
+
+El concepto clave es que un resultado numerico no debe evaluarse solo por obtenerse,
+sino por su consistencia con el modelo y con el fenomeno real.
+
+8. Conexion con la formacion ingenieril
+
+Este punto resume varias ideas centrales de la Modelacion Numerica en ingenieria:
+
+- transformar un objeto real en datos utilizables,
+- elegir un sistema de coordenadas conveniente,
+- construir una aproximacion funcional a partir de datos discretos,
+- calcular magnitudes geometricas por integracion numerica,
+- y analizar el error de cada etapa.
+
+La fortaleza de este enfoque esta en que permite trabajar con geometrias reales,
+irregulares y obtenidas experimentalmente, sin depender de formulas cerradas.
+
+9. Sintesis teorica del punto
+
+En terminos conceptuales, este punto muestra que:
+
+- un problema geometrico real puede modelarse numericamente,
+- una imagen puede convertirse en un conjunto de coordenadas,
+- un cambio de referencia puede simplificar mucho el problema,
+- una curva discreta puede interpolarse,
+- y un area puede estimarse con integracion numerica.
+
+Esa cadena de ideas es una de las bases de la materia, porque conecta el problema
+real, el modelo matematico y la implementacion computacional en un unico flujo de
+trabajo.

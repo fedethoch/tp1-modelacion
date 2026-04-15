@@ -1,0 +1,193 @@
+PUNTO 2 - MARCO TEORICO
+MODELACION NUMERICA DE UNA FRONTERA IRREGULAR CON DATOS DISCRETOS
+
+Nota previa:
+Este texto fue elaborado a partir de los materiales disponibles en el repositorio
+(Tabla2.csv, Puente2_Original.png y Puente2_Rotada.png). Por la forma de los datos
+y de la imagen procesada, se interpreta que este punto estudia una frontera irregular
+que debe representarse numericamente, posiblemente cerrando la region con segmentos
+auxiliares para calcular magnitudes geometricas como area o dimensiones caracteristicas.
+
+1. Naturaleza del problema en Modelacion Numerica
+
+La Modelacion Numerica se aplica cuando el sistema real no puede describirse con una
+expresion exacta simple, pero si puede aproximarse con datos y algoritmos. En este
+punto, la frontera observada es irregular y proviene de una imagen, por lo que el
+objeto de estudio no es una curva teorica ideal sino una geometria real.
+
+Ese tipo de situaciones es tipico en ingenieria:
+
+- perfiles de terreno,
+- bordes de cauces,
+- secciones de canales,
+- contornos de piezas,
+- curvas obtenidas por medicion experimental.
+
+La dificultad principal es que la frontera no viene dada por una funcion analitica
+conocida, sino por puntos. Entonces el problema se reformula en terminos numericos.
+
+2. Datos discretos como representacion del fenomeno
+
+Una tabla de coordenadas es una representacion discreta de una frontera continua.
+Cada punto aporta informacion local sobre la forma del contorno, y el conjunto de
+puntos permite reconstruirlo aproximadamente.
+
+La teoria relevante aqui es que una discretizacion no es un defecto del metodo, sino
+la base sobre la cual trabaja el metodo numerico. En lugar de exigir una formula
+cerrada, se acepta que:
+
+- el contorno se conoce en puntos finitos,
+- el comportamiento entre ellos debe aproximarse,
+- y la solucion final sera una estimacion controlada.
+
+Este enfoque es esencial en ingenieria porque la mayoria de los datos reales no
+aparecen como funciones perfectas, sino como mediciones aisladas.
+
+3. Preprocesamiento geometricamente conveniente
+
+Cuando la geometria esta inclinada respecto de la imagen original, conviene reorientar
+el problema. La version rotada sugiere que el trabajo numerico se realiza en un sistema
+en el cual:
+
+- la base de la region queda aproximadamente horizontal,
+- la altura se mide verticalmente,
+- y las secciones o subdivisiones pueden definirse con mayor claridad.
+
+Este paso es importante porque muchos algoritmos numericos asumen implicitamente una
+relacion funcional o un barrido ordenado en el eje x. Si la curva no esta bien
+alineada, el procedimiento puede ser mas propenso a errores.
+
+Desde la teoria, esto se interpreta como una transformacion de coordenadas. El modelo
+fisico no cambia, pero se expresa en un sistema mas util para calcular.
+
+4. Dominio de integracion y cierre de la region
+
+En muchos problemas reales, el contorno medido no define por si solo una figura
+cerrada. Para poder calcular area, es necesario completar el dominio con fronteras
+adicionales, por ejemplo:
+
+- un eje horizontal de referencia,
+- una pared vertical,
+- un segmento recto entre extremos,
+- o una combinacion de estas fronteras.
+
+Ese cierre geometrico forma parte del modelo. No es solo un detalle grafico: define
+que region se esta midiendo. En Modelacion Numerica, modelar bien el dominio es tan
+importante como elegir bien el algoritmo.
+
+Si el borde superior es irregular y el inferior es una base recta, el area puede
+obtenerse como integral de una funcion altura. Si el cierre involucra una recta
+oblicua, entonces la region puede modelarse como el area entre dos curvas:
+
+Area = integral de [f_superior(x) - f_inferior(x)] dx
+
+Este concepto es importante porque amplia la mirada: no siempre se integra respecto
+de cero, sino respecto de una referencia geometricamente pertinente.
+
+5. Interpolacion de datos y reconstruccion del contorno
+
+Entre dos puntos medidos no se conoce exactamente la forma de la frontera, por lo que
+hay que reconstruirla con una aproximacion. La interpolacion es la herramienta teorica
+para hacerlo.
+
+En este contexto, la interpolacion permite:
+
+- estimar valores intermedios,
+- generar una curva mas continua,
+- refinar el calculo del area,
+- y eventualmente evaluar pendientes o curvaturas aproximadas.
+
+La interpolacion lineal por tramos es la opcion mas directa y suele ser suficiente
+cuando la frontera fue digitalizada con varios puntos. Si se desea una curva mas suave,
+pueden utilizarse splines. La eleccion depende del equilibrio entre simplicidad,
+estabilidad y fidelidad geometrica.
+
+6. Integracion numerica sobre datos no analiticos
+
+La integracion numerica es la herramienta que convierte la geometria discreta en una
+magnitud cuantitativa. Cuando solo se conocen pares (x_i, y_i), la integral exacta no
+puede calcularse simbolicamente y debe aproximarse con formulas de cuadratura.
+
+Los metodos mas relevantes son:
+
+- rectangulos,
+- trapecios,
+- Simpson,
+- cuadraturas sobre interpolantes.
+
+En este tipo de problemas, la regla del trapecio es especialmente valiosa porque
+trabaja bien con tablas de datos. Su idea es aproximar el contorno entre dos puntos
+mediante un segmento recto y calcular el area elemental correspondiente.
+
+Si la discretizacion es fina, la suma de trapecios suele ofrecer una aproximacion
+adecuada para aplicaciones de ingenieria. Si se requiere mayor precision y los datos
+son suficientemente regulares, pueden considerarse metodos de orden superior.
+
+7. Subdivisiones verticales y particion del dominio
+
+La imagen rotada sugiere una particion del dominio en franjas verticales. Esa idea
+es teoricamente muy importante, porque refleja el fundamento de la integral definida:
+sumar aportes elementales sobre subintervalos.
+
+En lenguaje numerico, la region total se descompone en partes pequenas cuyos aportes
+se pueden calcular y sumar. Este principio aparece en toda la materia:
+
+- en integracion numerica,
+- en diferencias finitas,
+- en elementos finitos,
+- en metodos de volumenes finitos.
+
+Aunque aqui se use para un area geometrica, el concepto es mucho mas general:
+resolver un problema complejo dividiendolo en partes simples.
+
+8. Error, sensibilidad y validez del modelo
+
+En un problema de este tipo, el error puede provenir de varias fuentes:
+
+- seleccion manual o automatica de puntos,
+- definicion del eje de referencia,
+- cierre adoptado para la region,
+- eleccion del interpolante,
+- metodo de integracion,
+- resolucion de la imagen.
+
+Por eso, una buena resolucion numerica no se limita a obtener un numero final. Tambien
+debe justificar por que ese numero es aceptable. Desde la teoria de la materia, esto
+se vincula con:
+
+- convergencia del metodo,
+- estabilidad frente a pequenas perturbaciones,
+- consistencia del modelo,
+- y sensibilidad a los datos de entrada.
+
+Si pequenas variaciones en los puntos producen grandes cambios en el area, el modelo
+es sensible y eso debe tenerse en cuenta en la interpretacion.
+
+9. Sentido ingenieril del punto
+
+Este punto entrena una habilidad central del ingeniero: traducir una geometria real
+e imperfecta en una estimacion cuantitativa util. La relevancia practica es enorme,
+porque problemas de terreno, estructuras, cauces o perfiles rara vez se presentan en
+formas matematicas idealizadas.
+
+La Modelacion Numerica ofrece el puente entre observacion y calculo:
+
+- toma datos discretos,
+- define una geometria computable,
+- aplica aproximaciones controladas,
+- y entrega un resultado interpretable.
+
+10. Sintesis teorica del punto
+
+Los conceptos mas importantes que aparecen aqui son:
+
+- discretizacion de una frontera real,
+- cambio de referencia para simplificar el problema,
+- cierre adecuado del dominio geometrico,
+- interpolacion de datos experimentales o digitalizados,
+- integracion numerica de una region irregular,
+- y analisis del error asociado al proceso completo.
+
+En resumen, este punto refleja con mucha claridad el espiritu de la Modelacion
+Numerica: no buscar una formula perfecta, sino construir un modelo computacional
+riguroso y util para responder una pregunta de ingenieria.
